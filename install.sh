@@ -341,7 +341,7 @@ def restart(root,port):
             with urllib.request.urlopen(f'http://127.0.0.1:{port}/object_info',timeout=3) as r:info=json.load(r)
             required={'H3Timeline','H3MCtxApplyPins','H3TrimAndSaveVideoWithMCtx','H3ResultPreview',
                       'H3LivePreview','Bundle (obvpm)','ValuePresets (obvpm)','LoadImagesCompose (obvpm)',
-                      'GetNode','SetNode','SeedNode','MinimaxH3LatentUpscaler3D','MiniMaxH3TurboLoRA',
+                      'ImageResizeKJv2','SeedNode','MinimaxH3LatentUpscaler3D','MiniMaxH3TurboLoRA',
                       'SpectrumApplyMiniMaxH3','Power Lora Loader (rgthree)','MiniMaxH3ReferenceToVideo'}
             missing=required-set(info)
             if missing:raise RuntimeError('Missing nodes (custom pack failed to load?): '+', '.join(sorted(missing)))
