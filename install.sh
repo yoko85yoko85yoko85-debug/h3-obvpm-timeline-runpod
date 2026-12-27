@@ -106,6 +106,7 @@ cat > "$H3_POD_DIR/models.json" <<'H3_EMBED_MODELS_JSON'
     },
     {
       "repo": "LBH-123-AI/Minimax_h3_latent_Upscaler",
+      "revision": "ac1ced10fad08fc720546129b2470cbc1d9979dc",
       "hf_path": "minimax_h3_latent_upscaler_3d_conv_v1/minimax_h3_latent_upscaler_3d_conv_v1_fp16.safetensors",
       "path": "latent_upscale_models/minimax_h3_latent_upscaler_3d_conv_v1_fp16.safetensors",
       "size": 690592672,
@@ -113,6 +114,7 @@ cat > "$H3_POD_DIR/models.json" <<'H3_EMBED_MODELS_JSON'
     },
     {
       "repo": "t8star/Taeh3-Comfy",
+      "revision": "d2d91ae1882a05d98645c912d60441a282cfdb48",
       "hf_path": "models/vae_approx/taeh3.safetensors",
       "path": "vae_approx/taeh3.safetensors",
       "size": 22709752,
@@ -406,7 +408,7 @@ def main():
         if matches(path,spec):print('Reuse verified: '+spec['path'],flush=True);continue
         if path.is_symlink():path.unlink()
         print('Downloading '+spec['path']+' ('+str(round(spec['size']/1e9,2))+' GB)',flush=True)
-        downloaded=Path(hf_hub_download(repo_id=spec['repo'],filename=spec.get('hf_path',spec['path']),revision=spec['revision'],local_dir=COMFY/'models',force_download=path.exists()))
+        downloaded=Path(hf_hub_download(repo_id=spec['repo'],filename=spec.get('hf_path',spec['path']),revision=spec.get('revision'),local_dir=COMFY/'models',force_download=path.exists()))
         if downloaded.resolve()!=path.resolve():
             path.parent.mkdir(parents=True,exist_ok=True)
             if path.exists():path.unlink()
